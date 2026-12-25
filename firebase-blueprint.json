@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "Customer": {
+      "title": "Customer",
+      "description": "A store customer khata ledger record under the shopkeeper's workspace.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the store owner."
+        },
+        "code": {
+          "type": "string",
+          "description": "Secret customer login code used inside the Customer Portal."
+        },
+        "name": {
+          "type": "string",
+          "description": "Customer full name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer phone number or dash placeholder."
+        },
+        "place": {
+          "type": "string",
+          "description": "Customer neighborhood or address."
+        },
+        "given": {
+          "type": "integer",
+          "description": "Total credit (udhar) given in PKR."
+        },
+        "received": {
+          "type": "integer",
+          "description": "Total payments (vasooli) received in PKR."
+        },
+        "lastItem": {
+          "type": "string",
+          "description": "Summary description of the latest transaction."
+        },
+        "lastTxDate": {
+          "type": "string",
+          "description": "Formatted date label of the latest transaction."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "code",
+        "name",
+        "phone",
+        "place",
+        "given",
+        "received",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerTransaction": {
+      "title": "CustomerTransaction",
+      "description": "An individual udhar (credit) or vasooli (collection) ledger entry for a customer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the store owner."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Parent customer document ID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["udhar", "vasooli"],
+          "description": "Transaction direction: udhar increases balance, vasooli decreases balance."
+        },
+        "item": {
+          "type": "string",
+          "description": "Item or payment description."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Positive amount in PKR."
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Formatted display date label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "customerId",
+        "type",
+        "item",
+        "amount",
+        "dateLabel",
+        "createdAt"
+      ]
+    },
+    "RateItem": {
+      "title": "RateItem",
+      "description": "Admin-only buy and sell rate entry for store inventory.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the store owner."
+        },
+        "name": {
+          "type": "string",
+          "description": "Product name."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit or packaging description."
+        },
+        "buy": {
+          "type": "integer",
+          "description": "Purchase rate in PKR."
+        },
+        "sell": {
+          "type": "integer",
+          "description": "Selling rate in PKR."
+        },
+        "updatedAtLabel": {
+          "type": "string",
+          "description": "Formatted display date of last rate update."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "unit",
+        "buy",
+        "sell",
+        "updatedAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentProof": {
+      "title": "PaymentProof",
+      "description": "Customer-submitted JazzCash or Easypaisa payment proof awaiting admin review.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the store owner."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Customer document ID."
+        },
+        "customerCode": {
+          "type": "string",
+          "description": "Customer secret code."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer display name."
+        },
+        "customerPlace": {
+          "type": "string",
+          "description": "Customer address or neighborhood."
+        },
+        "method": {
+          "type": "string",
+          "enum": ["JazzCash", "Easypaisa"],
+          "description": "Mobile wallet payment channel."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Payment amount in PKR."
+        },
+        "trxId": {
+          "type": "string",
+          "description": "Optional transaction reference ID."
+        },
+        "screenshotBase64": {
+          "type": "string",
+          "description": "Compressed JPEG base64 screenshot proof."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Verification status."
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Formatted submission date label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when submitted (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when reviewed (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "customerId",
+        "customerCode",
+        "customerName",
+        "customerPlace",
+        "method",
+        "amount",
+        "trxId",
+        "screenshotBase64",
+        "status",
+        "dateLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Store customer khata records owned by the authenticated user."
+    },
+    "/users/{userId}/customers/{customerId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/CustomerTransaction" },
+      "description": "Ledger transactions (udhar and vasooli) belonging to a customer."
+    },
+    "/users/{userId}/rates/{rateId}": {
+      "schema": { "$ref": "#/entities/RateItem" },
+      "description": "Buy and sell rate list items owned by the authenticated user."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentProof" },
+      "description": "Payment verification proofs submitted for customers in the store."
+    }
+  }
+}

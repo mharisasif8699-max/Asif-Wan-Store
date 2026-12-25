@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آصف وان سٹور — مین بازار پھلروان</title>
+  <style>
+    :root {
+      --bg: #071b14;
+      --card: #0e2a20;
+      --card-2: #14382b;
+      --gold: #e5b84b;
+      --gold-soft: rgba(229, 184, 75, 0.16);
+      --text: #f3f7f5;
+      --muted: #a7bdb3;
+      --border: rgba(229, 184, 75, 0.25);
+      --danger: #e05a5a;
+      --success: #48c78e;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(160deg, #05130e, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .brand h1 { margin: 0; font-size: 1.4rem; color: var(--gold); }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .badge {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #091912;
+      border-color: var(--gold);
+    }
+    h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--gold); }
+    h3 { margin: 0 0 8px; font-size: 1rem; color: var(--text); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat .label { color: var(--muted); font-size: 0.85rem; }
+    .stat .val { font-size: 1.35rem; font-weight: 700; color: var(--gold); margin-top: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #081c15;
+      color: var(--text);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #091912; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-plus { background: var(--gold); color: #091912; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-minus { background: var(--success); color: #071b14; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; min-width: 640px; }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-align: right;
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+    th { color: var(--gold); }
+    .due-pos { color: var(--gold); font-weight: 700; }
+    .due-zero { color: var(--success); font-weight: 700; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    a.phone-link { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--gold); }
+    .tx-item {
+      background: var(--card-2);
+      border-right: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .wallet-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .shot-preview {
+      max-width: 240px;
+      max-height: 240px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      display: block;
+    }
+    .status-pending { color: var(--gold); font-weight: 700; }
+    .status-approved { color: var(--success); font-weight: 700; }
+    .status-rejected { color: var(--danger); font-weight: 700; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <h1>آصف وان سٹور</h1>
+        <p>مین بازار پھلروان — محمد حارث آصف | فون: <a class="phone-link" href="tel:03077010060">03077010060</a></p>
+      </div>
+      <div class="row-actions">
+        <span id="sessionBadge" class="badge">داخلہ درکار</span>
+        <button id="btnCsv" class="btn-gold hidden" onclick="downloadCSV()">CSV ڈاؤن لوڈ</button>
+        <button id="btnJson" class="btn-outline hidden" onclick="downloadJSON()">بیک اپ ڈاؤن لوڈ</button>
+        <label id="btnImportLabel" class="btn-outline hidden" style="padding:9px 12px; cursor:pointer;">
+          بیک اپ لوڈ
+          <input type="file" accept=".json" onchange="importJSON(event)" style="display:none;" />
+        </label>
+        <button id="btnLogout" class="btn-outline hidden" onclick="logout()">لاگ آؤٹ</button>
+      </div>
+    </div>
+
+    <div id="loginCard" class="card">
+      <h2>داخلہ</h2>
+      <div class="grid-2">
+        <div class="stat">
+          <h3>ایڈمن داخلہ</h3>
+          <p class="muted">کھاتہ، ریٹ لسٹ اور ادائیگی کے اسکرین شاٹ چیک کرنے کے لیے</p>
+          <input type="password" id="adminCodeInput" placeholder="ایڈمن پاسورڈ درج کریں" />
+          <button class="btn-gold" style="width:100%;" onclick="adminLogin()">ایڈمن لاگ ان</button>
+        </div>
+
+        <div class="stat">
+          <h3>گاہک داخلہ</h3>
+          <p class="muted">اپنا کھاتہ اور بل دیکھنے کے لیے اپنا خفیہ داخلہ درج کریں</p>
+          <input type="text" id="customerCodeInput" placeholder="اپنا داخلہ درج کریں" />
+          <button class="btn-gold" style="width:100%;" onclick="customerLogin()">کھاتہ دیکھیں</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+      <div class="card">
+        <div class="grid-4">
+          <div class="stat">
+            <div class="label">کل بقایا ادھار</div>
+            <div id="adminTotalDue" class="val">Rs. 0</div>
+          </div>
+          <div class="stat">
+            <div class="label">کل گاہک</div>
+            <div id="adminCustCount" class="val">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">ریٹ لسٹ اشیاء</div>
+            <div id="adminRateCount" class="val">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">زیرِ غور ادائیگیاں</div>
+            <div id="adminPendingPayCount" class="val">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button id="tabKhata" class="tab-btn active" onclick="switchAdminTab('khata')">ادھار کھاتہ و گاہک</button>
+        <button id="tabRates" class="tab-btn" onclick="switchAdminTab('rates')">خرید اور بیچ ریٹ لسٹ</button>
+        <button id="tabPayments" class="tab-btn" onclick="switchAdminTab('payments')">ادائیگی و اسکرین شاٹ</button>
+      </div>
+
+      <div id="adminKhataSection">
+        <div class="card">
+          <h2>نیا ادھار / وصولی یا نیا گاہک درج کریں</h2>
+          <div class="grid-2">
+            <input type="text" id="cCode" placeholder="گاہک کا خفیہ داخلہ (نئے کے لیے خالی چھوڑ دیں)" oninput="previewCalc()" />
+            <input type="text" id="cName" placeholder="گاہک کا نام (لازمی)" oninput="previewCalc()" />
+            <input type="tel" id="cPhone" placeholder="فون نمبر (اختیاری)" />
+            <input type="text" id="cPlace" placeholder="جگہ / محلہ / پتہ" />
+            <input type="text" id="cItem" placeholder="لی گئی چیز / تفصیل" />
+            <input type="number" id="cAmount" placeholder="رقم (Rs.)" oninput="previewCalc()" />
+            <select id="cType" onchange="previewCalc()">
+              <option value="udhar">ادھار دیا (+ بل بڑھے گا)</option>
+              <option value="vasooli">پیسے وصول کیے (- بل کم ہوگا)</option>
+            </select>
+          </div>
+          <div id="calcPreview" class="muted" style="margin-bottom:10px;">حساب کا اندازہ: رقم درج کریں</div>
+          <button class="btn-gold" onclick="saveAdminEntry()">محفوظ کریں اور اپڈیٹ کریں</button>
+        </div>
+
+        <div class="card">
+          <div class="row-actions" style="justify-content:space-between; margin-bottom:8px;">
+            <h2 style="margin:0;">تمام گاہکوں کا کھاتہ</h2>
+            <input type="text" id="searchBox" placeholder="نام، جگہ یا فون سے تلاش..." oninput="renderAdmin()" style="max-width:280px; margin:0;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>نام / جگہ</th>
+                  <th>فون</th>
+                  <th>آخری چیز / تفصیل</th>
+                  <th>بقایا بل</th>
+                  <th>عمل</th>
+                </tr>
+              </thead>
+              <tbody id="adminBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="selectedCustomerHistoryCard" class="card hidden">
+          <div class="row-actions" style="justify-content:space-between;">
+            <h2 id="selectedCustomerTitle" style="margin:0;">تفصیلی کھاتہ</h2>
+            <button class="btn-outline" onclick="closeSelectedHistory()">بند کریں</button>
+          </div>
+          <div id="selectedCustomerHistory" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div id="adminRatesSection" class="hidden">
+        <div class="card">
+          <h2>نئی چیز کا خرید اور بیچ ریٹ محفوظ کریں (صرف ایڈمن کے لیے)</h2>
+          <div class="grid-2">
+            <input type="text" id="rName" placeholder="چیز کا نام" />
+            <input type="text" id="rUnit" placeholder="یونٹ / تفصیل (مثلاً فی کلو، عدد)" />
+            <input type="number" id="rBuy" placeholder="خریداری ریٹ (Rs.)" oninput="previewProfit()" />
+            <input type="number" id="rSell" placeholder="بیچ / فروخت ریٹ (Rs.)" oninput="previewProfit()" />
+          </div>
+          <div id="profitPreview" class="muted" style="margin-bottom:10px;">منافع کا اندازہ: خرید اور بیچ ریٹ درج کریں</div>
+          <button class="btn-gold" onclick="saveRateItem()">ریٹ محفوظ کریں</button>
+        </div>
+
+        <div class="card">
+          <div class="row-actions" style="justify-content:space-between; margin-bottom:8px;">
+            <h2 style="margin:0;">محفوظ شدہ ریٹ لسٹ</h2>
+            <input type="text" id="rateSearchBox" placeholder="چیز کا نام تلاش کریں..." oninput="renderRates()" style="max-width:260px; margin:0;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>چیز کا نام</th>
+                  <th>یونٹ / تفصیل</th>
+                  <th>خریداری ریٹ</th>
+                  <th>بیچ ریٹ</th>
+                  <th>منافع</th>
+                  <th>عمل</th>
+                </tr>
+              </thead>
+              <tbody id="ratesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminPaymentsSection" class="hidden">
+        <div class="card">
+          <h2>گاہکوں کی بھیجی گئی ادائیگیاں اور اسکرین شاٹ</h2>
+          <div id="adminPaymentsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="customerDashboard" class="hidden">
+      <div class="card">
+        <div class="row-actions" style="justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <h2 id="custViewName" style="margin:0;">گاہک کھاتہ</h2>
+            <div id="custViewMeta" class="muted"></div>
+          </div>
+          <button class="btn-gold" onclick="togglePayBox()">پے کریں (ادائیگی)</button>
+        </div>
+        <div class="grid-3">
+          <div class="stat">
+            <div class="label">موجودہ کل بل (بقایا)</div>
+            <div id="custDue" class="val">Rs. 0</div>
+          </div>
+          <div class="stat">
+            <div class="label">کل ادھار لیا</div>
+            <div id="custGiven" class="val">Rs. 0</div>
+          </div>
+          <div class="stat">
+            <div class="label">کل ادا کیا</div>
+            <div id="custReceived" class="val">Rs. 0</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="customerPayCard" class="card hidden">
+        <h2>بل کی ادائیگی کریں</h2>
+        <div class="grid-2">
+          <div>
+            <label class="muted">ادائیگی کا ذریعہ منتخب کریں</label>
+            <select id="payMethod" onchange="updateWalletDetails()">
+              <option value="JazzCash">جاز کیش (JazzCash)</option>
+              <option value="Easypaisa">ایزی پیسہ (Easypaisa)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">ادائیگی کی رقم (Rs.)</label>
+            <input type="number" id="payAmount" placeholder="رقم درج کریں" />
+          </div>
+        </div>
+
+        <div id="walletDetailsBox" class="wallet-box"></div>
+
+        <div class="grid-2">
+          <input type="text" id="payTrxId" placeholder="ٹرانزیکشن ID / حوالہ نمبر (اختیاری)" />
+          <div>
+            <label class="muted">ادائیگی کا اسکرین شاٹ اپ لوڈ کریں</label>
+            <input type="file" id="payScreenshot" accept="image/*" onchange="previewScreenshot(event)" />
+          </div>
+        </div>
+        <img id="payShotPreview" class="shot-preview hidden" alt="اسکرین شاٹ" />
+
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn-gold" onclick="submitPaymentProof()">ادائیگی اور اسکرین شاٹ بھیجیں</button>
+          <button class="btn-outline" onclick="togglePayBox(false)">بند کریں</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>لی گئی چیزوں اور لین دین کی تفصیل</h2>
+        <div id="custTxList"></div>
+      </div>
+
+      <div class="card">
+        <h2>میری بھیجی گئی ادائیگیاں</h2>
+        <div id="custPaymentsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_CODE = "admin1234";
+    const STORAGE_KEY = "asif_wan_store_pay_v1";
+
+    const PAYMENT_ACCOUNTS = {
+      JazzCash: {
+        label: "جاز کیش (JazzCash)",
+        title: "محمد آصف شہزاد",
+        number: "03077010060"
+      },
+      Easypaisa: {
+        label: "ایزی پیسہ (Easypaisa)",
+        title: "محمد آصف شہزاد",
+        number: "03077010060"
+      }
+    };
+
+    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      session: null,
+      adminTab: "khata",
+      selectedAdminCode: null,
+      customers: [],
+      rates: [],
+      payments: []
+    };
+
+    if (!Array.isArray(state.rates)) state.rates = [];
+    if (!Array.isArray(state.payments)) state.payments = [];
+    if (!state.adminTab) state.adminTab = "khata";
+
+    let pendingScreenshotDataUrl = "";
+    let showPayBox = false;
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        alert("براؤزر کی میموری بھر گئی ہے۔ بڑا اسکرین شاٹ کم سائز میں منتخب کریں۔");
+      }
+      render();
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      persist();
+    }
+
+    function generateInternalKey() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function adminLogin() {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (code === ADMIN_CODE) {
+        state.session = { role: "admin" };
+        document.getElementById("adminCodeInput").value = "";
+        persist();
+      } else {
+        alert("غلط ایڈمن پاسورڈ!");
+      }
+    }
+
+    function customerLogin() {
+      const code = document.getElementById("customerCodeInput").value.trim();
+      if (!code) {
+        alert("براہ کرم اپنا داخلہ درج کریں۔");
+        return;
+      }
+      const found = state.customers.find(c => String(c.code).trim() === code);
+      if (!found) {
+        alert("یہ کھاتہ نہیں ملا۔ دکاندار سے اپنا داخلہ کنفرم کریں۔");
+        return;
+      }
+      state.session = { role: "customer", code: found.code };
+      document.getElementById("customerCodeInput").value = "";
+      showPayBox = false;
+      persist();
+    }
+
+    function logout() {
+      state.session = null;
+      state.selectedAdminCode = null;
+      showPayBox = false;
+      pendingScreenshotDataUrl = "";
+      persist();
+    }
+
+    function previewCalc() {
+      const codeInput = document.getElementById("cCode").value.trim();
+      const name = document.getElementById("cName").value.trim().toLowerCase();
+      const amount = Number(document.getElementById("cAmount").value);
+      const type = document.getElementById("cType").value;
+      const el = document.getElementById("calcPreview");
+
+      if (!amount || isNaN(amount) || amount <= 0) {
+        el.textContent = "حساب کا اندازہ: رقم درج کریں";
+        return;
+      }
+
+      const existing = state.customers.find(c =>
+        (codeInput && String(c.code) === codeInput) ||
+        (!codeInput && name && c.name.trim().toLowerCase() === name)
+      );
+      const currentDue = existing ? (existing.given - existing.received) : 0;
+      const nextDue = type === "udhar" ? currentDue + amount : currentDue - amount;
+      el.textContent = `موجودہ بل: Rs. ${currentDue.toLocaleString()} ← نیا بل: Rs. ${nextDue.toLocaleString()}`;
+    }
+
+    function saveAdminEntry() {
+      if (!state.session || state.session.role !== "admin") return;
+
+      let code = document.getElementById("cCode").value.trim();
+      const name = document.getElementById("cName").value.trim();
+      const phone = document.getElementById("cPhone").value.trim() || "—";
+      const place = document.getElementById("cPlace").value.trim() || "—";
+      const type = document.getElementById("cType").value;
+      const item = document.getElementById("cItem").value.trim() || (type === "udhar" ? "ادھار خریداری" : "رقم وصولی");
+      const amount = Number(document.getElementById("cAmount").value);
+
+      if (!name) {
+        alert("گاہک کا نام لازمی لکھیں۔");
+        return;
+      }
+      if (isNaN(amount) || amount <= 0) {
+        alert("درست رقم درج کریں۔");
+        return;
+      }
+
+      let customer = code ? state.customers.find(c => String(c.code) === code) : null;
+      if (!customer) {
+        if (!code) code = generateInternalKey();
+        customer = {
+          code,
+          name,
+          phone,
+          place,
+          given: 0,
+          received: 0,
+          transactions: []
+        };
+        state.customers.push(customer);
+      } else {
+        customer.name = name;
+        if (phone !== "—") customer.phone = phone;
+        if (place !== "—") customer.place = place;
+      }
+
+      if (type === "udhar") customer.given += amount;
+      else customer.received += amount;
+
+      customer.transactions.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString("en-PK"),
+        type,
+        item,
+        amount
+      });
+
+      document.getElementById("cCode").value = "";
+      document.getElementById("cName").value = "";
+      document.getElementById("cPhone").value = "";
+      document.getElementById("cPlace").value = "";
+      document.getElementById("cItem").value = "";
+      document.getElementById("cAmount").value = "";
+      document.getElementById("calcPreview").textContent = "حساب کا اندازہ: رقم درج کریں";
+
+      persist();
+    }
+
+    function quickTx(code, type) {
+      if (!state.session || state.session.role !== "admin") return;
+      const customer = state.customers.find(c => String(c.code) === String(code));
+      if (!customer) return;
+
+      const item = prompt(type === "udhar" ? "کیا چیز لی ہے؟" : "وصولی کی تفصیل کیا ہے؟", type === "udhar" ? "ادھار سامان" : "نقد وصولی");
+      if (item === null) return;
+      const val = prompt(type === "udhar" ? "کتنے روپے کا ادھار دیا؟" : "کتنے روپے وصول ہوئے؟");
+      if (val === null) return;
+      const amount = Number(val);
+      if (isNaN(amount) || amount <= 0) {
+        alert("درست رقم درج کریں۔");
+        return;
+      }
+
+      if (type === "udhar") customer.given += amount;
+      else customer.received += amount;
+
+      customer.transactions.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString("en-PK"),
+        type,
+        item: item.trim() || (type === "udhar" ? "ادھار" : "وصولی"),
+        amount
+      });
+
+      persist();
+    }
+
+    function openCustomerHistory(code) {
+      state.selectedAdminCode = String(code);
+      renderAdmin();
+    }
+
+    function closeSelectedHistory() {
+      state.selectedAdminCode = null;
+      renderAdmin();
+    }
+
+    function deleteCustomer(code) {
+      if (!state.session || state.session.role !== "admin") return;
+      if (!confirm("کیا آپ واقعی اس گاہک کا ریکارڈ حذف کرنا چاہتے ہیں؟")) return;
+      state.customers = state.customers.filter(c => String(c.code) !== String(code));
+      if (state.selectedAdminCode === String(code)) state.selectedAdminCode = null;
+      persist();
+    }
+
+    function previewProfit() {
+      const buy = Number(document.getElementById("rBuy").value);
+      const sell = Number(document.getElementById("rSell").value);
+      const el = document.getElementById("profitPreview");
+      if (!buy && !sell) {
+        el.textContent = "منافع کا اندازہ: خرید اور بیچ ریٹ درج کریں";
+        return;
+      }
+      const profit = (isNaN(sell) ? 0 : sell) - (isNaN(buy) ? 0 : buy);
+      el.textContent = `فی یونٹ منافع: Rs. ${profit.toLocaleString()}`;
+    }
+
+    function saveRateItem() {
+      if (!state.session || state.session.role !== "admin") return;
+      const name = document.getElementById("rName").value.trim();
+      const unit = document.getElementById("rUnit").value.trim() || "فی عدد";
+      const buy = Number(document.getElementById("rBuy").value);
+      const sell = Number(document.getElementById("rSell").value);
+
+      if (!name) {
+        alert("چیز کا نام لازمی لکھیں۔");
+        return;
+      }
+      if (isNaN(buy) || buy < 0 || isNaN(sell) || sell < 0) {
+        alert("درست خرید اور بیچ ریٹ درج کریں۔");
+        return;
+      }
+
+      const existing = state.rates.find(r => r.name.trim().toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.unit = unit;
+        existing.buy = buy;
+        existing.sell = sell;
+        existing.updatedAt = new Date().toLocaleDateString("en-PK");
+      } else {
+        state.rates.unshift({
+          id: Date.now(),
+          name,
+          unit,
+          buy,
+          sell,
+          updatedAt: new Date().toLocaleDateString("en-PK")
+        });
+      }
+
+      document.getElementById("rName").value = "";
+      document.getElementById("rUnit").value = "";
+      document.getElementById("rBuy").value = "";
+      document.getElementById("rSell").value = "";
+      document.getElementById("profitPreview").textContent = "منافع کا اندازہ: خرید اور بیچ ریٹ درج کریں";
+      persist();
+    }
+
+    function editRateItem(id) {
+      const r = state.rates.find(item => item.id === id);
+      if (!r) return;
+      const newBuy = prompt(`${r.name} کا نیا خریداری ریٹ (Rs.):`, r.buy);
+      if (newBuy === null) return;
+      const newSell = prompt(`${r.name} کا نیا بیچ ریٹ (Rs.):`, r.sell);
+      if (newSell === null) return;
+      const b = Number(newBuy);
+      const s = Number(newSell);
+      if (isNaN(b) || b < 0 || isNaN(s) || s < 0) {
+        alert("درست ریٹ درج کریں۔");
+        return;
+      }
+      r.buy = b;
+      r.sell = s;
+      r.updatedAt = new Date().toLocaleDateString("en-PK");
+      persist();
+    }
+
+    function deleteRateItem(id) {
+      if (!confirm("کیا آپ واقعی یہ ریٹ حذف کرنا چاہتے ہیں؟")) return;
+      state.rates = state.rates.filter(item => item.id !== id);
+      persist();
+    }
+
+    function renderRates() {
+      const q = (document.getElementById("rateSearchBox").value || "").trim().toLowerCase();
+      const filtered = state.rates.filter(r =>
+        r.name.toLowerCase().includes(q) || r.unit.toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById("ratesBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">ابھی ریٹ لسٹ میں کوئی چیز شامل نہیں ہے۔</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(r => {
+        const profit = r.sell - r.buy;
+        return `
+          <tr>
+            <td><strong>${r.name}</strong><div class="muted">${r.updatedAt || ""}</div></td>
+            <td>${r.unit}</td>
+            <td>Rs. ${Number(r.buy).toLocaleString()}</td>
+            <td class="due-pos">Rs. ${Number(r.sell).toLocaleString()}</td>
+            <td class="${profit >= 0 ? "due-zero" : "due-pos"}">Rs. ${profit.toLocaleString()}</td>
+            <td>
+              <div class="row-actions">
+                <button class="btn-outline" style="padding:6px 10px; font-size:0.8rem;" onclick="editRateItem(${r.id})">ترمیم</button>
+                <button class="btn-danger" onclick="deleteRateItem(${r.id})">حذف</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function togglePayBox(forceState) {
+      showPayBox = typeof forceState === "boolean" ? forceState : !showPayBox;
+      const card = document.getElementById("customerPayCard");
+      card.classList.toggle("hidden", !showPayBox);
+      if (showPayBox) {
+        const cust = state.customers.find(c => String(c.code) === String(state.session.code));
+        const due = cust ? Math.max(0, cust.given - cust.received) : 0;
+        const amtInput = document.getElementById("payAmount");
+        if (!amtInput.value && due > 0) amtInput.value = due;
+        updateWalletDetails();
+      }
+    }
+
+    function updateWalletDetails() {
+      const method = document.getElementById("payMethod").value;
+      const acc = PAYMENT_ACCOUNTS[method] || PAYMENT_ACCOUNTS.JazzCash;
+      document.getElementById("walletDetailsBox").innerHTML = `
+        <div><strong>${acc.label}</strong></div>
+        <div class="muted">اکاؤنٹ نام: <strong>${acc.title}</strong></div>
+        <div class="muted">نمبر: <strong style="color:var(--gold);">${acc.number}</strong></div>
+      `;
+    }
+
+    function previewScreenshot(event) {
+      const file = event.target.files[0];
+      const img = document.getElementById("payShotPreview");
+      if (!file) {
+        pendingScreenshotDataUrl = "";
+        img.classList.add("hidden");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingScreenshotDataUrl = reader.result;
+        img.src = pendingScreenshotDataUrl;
+        img.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitPaymentProof() {
+      if (!state.session || state.session.role !== "customer") return;
+      const cust = state.customers.find(c => String(c.code) === String(state.session.code));
+      if (!cust) return;
+
+      const method = document.getElementById("payMethod").value;
+      const amount = Number(document.getElementById("payAmount").value);
+      const trxId = document.getElementById("payTrxId").value.trim() || "—";
+
+      if (isNaN(amount) || amount <= 0) {
+        alert("براہ کرم درست رقم درج کریں۔");
+        return;
+      }
+      if (!pendingScreenshotDataUrl) {
+        alert("براہ کرم ادائیگی کا اسکرین شاٹ منتخب کریں۔");
+        return;
+      }
+
+      state.payments.unshift({
+        id: Date.now(),
+        customerCode: cust.code,
+        customerName: cust.name,
+        customerPlace: cust.place,
+        method,
+        amount,
+        trxId,
+        screenshot: pendingScreenshotDataUrl,
+        status: "pending",
+        date: new Date().toLocaleDateString("en-PK")
+      });
+
+      document.getElementById("payAmount").value = "";
+      document.getElementById("payTrxId").value = "";
+      document.getElementById("payScreenshot").value = "";
+      document.getElementById("payShotPreview").classList.add("hidden");
+      pendingScreenshotDataUrl = "";
+      showPayBox = false;
+
+      persist();
+      alert("آپ کی ادائیگی اور اسکرین شاٹ محفوظ ہو گیا ہے۔ دکاندار کی تصدیق کے بعد بل کم ہو جائے گا۔");
+    }
+
+    function approvePayment(paymentId) {
+      const p = state.payments.find(item => item.id === paymentId);
+      if (!p || p.status !== "pending") return;
+      const cust = state.customers.find(c => String(c.code) === String(p.customerCode));
+      if (cust) {
+        cust.received += Number(p.amount);
+        cust.transactions.unshift({
+          id: Date.now(),
+          date: new Date().toLocaleDateString("en-PK"),
+          type: "vasooli",
+          item: `آن لائن ادائیگی (${p.method})`,
+          amount: Number(p.amount)
+        });
+      }
+      p.status = "approved";
+      persist();
+    }
+
+    function rejectPayment(paymentId) {
+      const p = state.payments.find(item => item.id === paymentId);
+      if (!p || p.status !== "pending") return;
+      p.status = "rejected";
+      persist();
+    }
+
+    function renderAdminPayments() {
+      const box = document.getElementById("adminPaymentsList");
+      if (state.payments.length === 0) {
+        box.innerHTML = `<p class="muted">ابھی کوئی اسکرین شاٹ یا ادائیگی موصول نہیں ہوئی۔</p>`;
+        return;
+      }
+      box.innerHTML = state.payments.map(p => {
+        const statusText = p.status === "approved"
+          ? `<span class="status-approved">منظور شدہ</span>`
+          : p.status === "rejected"
+          ? `<span class="status-rejected">رد شدہ</span>`
+          : `<span class="status-pending">زیرِ غور</span>`;
+        return `
+          <div class="tx-item">
+            <div>
+              <strong>${p.customerName}</strong> <span class="muted">(${p.customerPlace})</span>
+              <div class="muted">${p.method} — رقم: <strong>Rs. ${Number(p.amount).toLocaleString()}</strong> — ID: ${p.trxId}</div>
+              <div class="muted">تاریخ: ${p.date} — حالت: ${statusText}</div>
+              ${p.screenshot ? `<img class="shot-preview" src="${p.screenshot}" alt="اسکرین شاٹ" />` : ""}
+            </div>
+            <div class="row-actions">
+              ${p.status === "pending" ? `
+                <button class="btn-minus" onclick="approvePayment(${p.id})">منظور کریں</button>
+                <button class="btn-danger" onclick="rejectPayment(${p.id})">رد کریں</button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function downloadCSV() {
+      const headers = ["Name", "Phone", "Place", "Given", "Received", "Due", "Last Item"];
+      const rows = state.customers.map(c => {
+        const due = c.given - c.received;
+        const lastItem = c.transactions && c.transactions[0] ? c.transactions[0].item : "";
+        return [
+          `"${c.name.replace(/"/g, '""')}"`,
+          `"${c.phone.replace(/"/g, '""')}"`,
+          `"${c.place.replace(/"/g, '""')}"`,
+          c.given,
+          c.received,
+          due,
+          `"${lastItem.replace(/"/g, '""')}"`
+        ].join(",");
+      });
+      const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "asif-wan-store-customers.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadJSON() {
+      const payload = {
+        shop: "آصف وان سٹور — مین بازار پھلروان",
+        customers: state.customers,
+        rates: state.rates,
+        payments: state.payments
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "asif-wan-store-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.customers)) state.customers = parsed.customers;
+          if (Array.isArray(parsed.rates)) state.rates = parsed.rates;
+          if (Array.isArray(parsed.payments)) state.payments = parsed.payments;
+          persist();
+          alert("بیک اپ کامیابی سے لوڈ ہو گیا۔");
+        } catch {
+          alert("فائل پڑھنے میں مسئلہ آیا۔");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function renderAdmin() {
+      const totalDue = state.customers.reduce((s, c) => s + (c.given - c.received), 0);
+      const pendingCount = state.payments.filter(p => p.status === "pending").length;
+      document.getElementById("adminTotalDue").textContent = `Rs. ${totalDue.toLocaleString()}`;
+      document.getElementById("adminCustCount").textContent = state.customers.length;
+      document.getElementById("adminRateCount").textContent = state.rates.length;
+      document.getElementById("adminPendingPayCount").textContent = pendingCount;
+
+      const tab = state.adminTab;
+      document.getElementById("tabKhata").classList.toggle("active", tab === "khata");
+      document.getElementById("tabRates").classList.toggle("active", tab === "rates");
+      document.getElementById("tabPayments").classList.toggle("active", tab === "payments");
+
+      document.getElementById("adminKhataSection").classList.toggle("hidden", tab !== "khata");
+      document.getElementById("adminRatesSection").classList.toggle("hidden", tab !== "rates");
+      document.getElementById("adminPaymentsSection").classList.toggle("hidden", tab !== "payments");
+
+      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+      const filtered = state.customers.filter(c =>
+        c.name.toLowerCase().includes(q) ||
+        c.place.toLowerCase().includes(q) ||
+        c.phone.toLowerCase().includes(q)
+      );
+
+      const tbody = document.getElementById("adminBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted">ابھی کوئی گاہک ریکارڈ نہیں ہے۔</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(c => {
+          const due = c.given - c.received;
+          const lastTx = c.transactions && c.transactions[0];
+          const lastText = lastTx ? `${lastTx.item} <div class="muted">${lastTx.date}</div>` : "—";
+          return `
+            <tr>
+              <td><strong>${c.name}</strong><div class="muted">${c.place}</div></td>
+              <td>${c.phone !== "—" ? `<a class="phone-link" href="tel:${c.phone}">${c.phone}</a>` : "—"}</td>
+              <td>${lastText}</td>
+              <td class="${due > 0 ? "due-pos" : "due-zero"}">Rs. ${due.toLocaleString()}</td>
+              <td>
+                <div class="row-actions">
+                  <button class="btn-plus" onclick="quickTx('${c.code}','udhar')">+ ادھار</button>
+                  <button class="btn-minus" onclick="quickTx('${c.code}','vasooli')">- وصولی</button>
+                  <button class="btn-outline" style="padding:6px 10px; font-size:0.8rem;" onclick="openCustomerHistory('${c.code}')">تفصیل</button>
+                  <button class="btn-danger" onclick="deleteCustomer('${c.code}')">حذف</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const histCard = document.getElementById("selectedCustomerHistoryCard");
+      const selected = state.customers.find(c => String(c.code) === String(state.selectedAdminCode));
+      if (!selected) {
+        histCard.classList.add("hidden");
+      } else {
+        histCard.classList.remove("hidden");
+        document.getElementById("selectedCustomerTitle").textContent = `${selected.name} — ${selected.place}`;
+        document.getElementById("selectedCustomerHistory").innerHTML = renderTransactionsHTML(selected.transactions);
+      }
+
+      renderRates();
+      renderAdminPayments();
+    }
+
+    function renderTransactionsHTML(txs) {
+      if (!txs || txs.length === 0) {
+        return `<p class="muted">کوئی لین دین درج نہیں ہے۔</p>`;
+      }
+      return txs.map(t => `
+        <div class="tx-item">
+          <div>
+            <strong>${t.item}</strong>
+            <div class="muted">${t.date} — ${t.type === "udhar" ? "ادھار دیا (+)" : "وصول کیا (-)"}</div>
+          </div>
+          <div class="${t.type === "udhar" ? "due-pos" : "due-zero"}">
+            ${t.type === "udhar" ? "+" : "-"} Rs. ${Number(t.amount).toLocaleString()}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderCustomer() {
+      const c = state.customers.find(item => String(item.code) === String(state.session.code));
+      if (!c) {
+        logout();
+        return;
+      }
+      const due = c.given - c.received;
+      document.getElementById("custViewName").textContent = c.name;
+      document.getElementById("custViewMeta").textContent = `جگہ: ${c.place} | فون: ${c.phone}`;
+      document.getElementById("custDue").textContent = `Rs. ${due.toLocaleString()}`;
+      document.getElementById("custGiven").textContent = `Rs. ${c.given.toLocaleString()}`;
+      document.getElementById("custReceived").textContent = `Rs. ${c.received.toLocaleString()}`;
+      document.getElementById("custTxList").innerHTML = renderTransactionsHTML(c.transactions);
+
+      const myPayments = state.payments.filter(p => String(p.customerCode) === String(c.code));
+      const payBox = document.getElementById("custPaymentsList");
+      if (myPayments.length === 0) {
+        payBox.innerHTML = `<p class="muted">ابھی کوئی ادائیگی نہیں بھیجی گئی۔</p>`;
+      } else {
+        payBox.innerHTML = myPayments.map(p => {
+          const st = p.status === "approved"
+            ? `<span class="status-approved">منظور شدہ</span>`
+            : p.status === "rejected"
+            ? `<span class="status-rejected">رد شدہ</span>`
+            : `<span class="status-pending">زیرِ غور</span>`;
+          return `
+            <div class="tx-item">
+              <div>
+                <strong>${p.method}</strong> — Rs. ${Number(p.amount).toLocaleString()}
+                <div class="muted">${p.date} — حالت: ${st}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function render() {
+      const loginCard = document.getElementById("loginCard");
+      const adminDash = document.getElementById("adminDashboard");
+      const custDash = document.getElementById("customerDashboard");
+      const badge = document.getElementById("sessionBadge");
+      const btnLogout = document.getElementById("btnLogout");
+      const btnCsv = document.getElementById("btnCsv");
+      const btnJson = document.getElementById("btnJson");
+      const btnImportLabel = document.getElementById("btnImportLabel");
+
+      if (!state.session) {
+        loginCard.classList.remove("hidden");
+        adminDash.classList.add("hidden");
+        custDash.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        btnCsv.classList.add("hidden");
+        btnJson.classList.add("hidden");
+        btnImportLabel.classList.add("hidden");
+        badge.textContent = "داخلہ درکار";
+        return;
+      }
+
+      loginCard.classList.add("hidden");
+      btnLogout.classList.remove("hidden");
+
+      if (state.session.role === "admin") {
+        adminDash.classList.remove("hidden");
+        custDash.classList.add("hidden");
+        btnCsv.classList.remove("hidden");
+        btnJson.classList.remove("hidden");
+        btnImportLabel.classList.remove("hidden");
+        badge.textContent = "ایڈمن پینل";
+        renderAdmin();
+      } else {
+        adminDash.classList.add("hidden");
+        custDash.classList.remove("hidden");
+        btnCsv.classList.add("hidden");
+        btnJson.classList.add("hidden");
+        btnImportLabel.classList.add("hidden");
+        badge.textContent = "گاہک کھاتہ";
+        renderCustomer();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

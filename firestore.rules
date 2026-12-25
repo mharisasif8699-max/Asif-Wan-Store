@@ -1,0 +1,168 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened primitive helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // 3. Entity validation blueprints
+    function isValidCustomer(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.code is string && data.code.size() >= 1 && data.code.size() <= 32 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.phone is string && data.phone.size() <= 32 &&
+             data.place is string && data.place.size() <= 150 &&
+             data.given is int && data.given >= 0 &&
+             data.received is int && data.received >= 0 &&
+             (!('lastItem' in data) || (data.lastItem is string && data.lastItem.size() <= 200)) &&
+             (!('lastTxDate' in data) || (data.lastTxDate is string && data.lastTxDate.size() <= 40)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTransaction(data, userId, customerId) {
+      return data.userId is string && data.userId == userId &&
+             data.customerId is string && data.customerId == customerId &&
+             data.type in ['udhar', 'vasooli'] &&
+             data.item is string && data.item.size() >= 1 && data.item.size() <= 200 &&
+             data.amount is int && data.amount > 0 &&
+             data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidRateItem(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+             data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 60 &&
+             data.buy is int && data.buy >= 0 &&
+             data.sell is int && data.sell >= 0 &&
+             data.updatedAtLabel is string && data.updatedAtLabel.size() <= 40 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPaymentProof(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             isValidId(data.customerId) &&
+             data.customerCode is string && data.customerCode.size() >= 1 && data.customerCode.size() <= 32 &&
+             data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100 &&
+             data.customerPlace is string && data.customerPlace.size() <= 150 &&
+             data.method in ['JazzCash', 'Easypaisa'] &&
+             data.amount is int && data.amount > 0 &&
+             data.trxId is string && data.trxId.size() >= 1 && data.trxId.size() <= 80 &&
+             data.screenshotBase64 is string && data.screenshotBase64.size() >= 1 && data.screenshotBase64.size() <= 700000 &&
+             data.status in ['pending', 'approved', 'rejected'] &&
+             data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // 4. User-scoped store collections
+    match /users/{userId} {
+      match /customers/{customerId} {
+        allow get: if isOwner(userId) && isValidId(customerId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(customerId) &&
+                         incoming().keys().hasAll(['userId', 'code', 'name', 'phone', 'place', 'given', 'received', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'code', 'name', 'phone', 'place', 'given', 'received', 'lastItem', 'lastTxDate', 'createdAt', 'updatedAt']) &&
+                         isValidCustomer(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(customerId) &&
+                         isValidCustomer(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['code', 'name', 'phone', 'place', 'given', 'received', 'lastItem', 'lastTxDate', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(customerId);
+
+        match /transactions/{transactionId} {
+          allow get: if isOwner(userId) && isValidId(customerId) && isValidId(transactionId);
+          allow list: if isOwner(userId) && isValidId(customerId);
+
+          allow create: if isOwner(userId) &&
+                           isValidId(customerId) &&
+                           isValidId(transactionId) &&
+                           incoming().keys().hasAll(['userId', 'customerId', 'type', 'item', 'amount', 'dateLabel', 'createdAt']) &&
+                           incoming().keys().hasOnly(['userId', 'customerId', 'type', 'item', 'amount', 'dateLabel', 'createdAt']) &&
+                           isValidTransaction(incoming(), userId, customerId) &&
+                           (exists(/databases/$(database)/documents/users/$(userId)/customers/$(customerId)) ||
+                            existsAfter(/databases/$(database)/documents/users/$(userId)/customers/$(customerId)));
+
+          allow update: if false;
+
+          allow delete: if isOwner(userId) && isValidId(customerId) && isValidId(transactionId);
+        }
+      }
+
+      match /rates/{rateId} {
+        allow get: if isOwner(userId) && isValidId(rateId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(rateId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'unit', 'buy', 'sell', 'updatedAtLabel', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'unit', 'buy', 'sell', 'updatedAtLabel', 'createdAt', 'updatedAt']) &&
+                         isValidRateItem(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(rateId) &&
+                         isValidRateItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'unit', 'buy', 'sell', 'updatedAtLabel', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(rateId);
+      }
+
+      match /payments/{paymentId} {
+        allow get: if isOwner(userId) && isValidId(paymentId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(paymentId) &&
+                         incoming().keys().hasAll(['userId', 'customerId', 'customerCode', 'customerName', 'customerPlace', 'method', 'amount', 'trxId', 'screenshotBase64', 'status', 'dateLabel', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'customerId', 'customerCode', 'customerName', 'customerPlace', 'method', 'amount', 'trxId', 'screenshotBase64', 'status', 'dateLabel', 'createdAt', 'updatedAt']) &&
+                         incoming().status == 'pending' &&
+                         isValidPaymentProof(incoming(), userId) &&
+                         exists(/databases/$(database)/documents/users/$(userId)/customers/$(incoming().customerId));
+
+        allow update: if isOwner(userId) &&
+                         isValidId(paymentId) &&
+                         isValidPaymentProof(incoming(), userId) &&
+                         existing().status == 'pending' &&
+                         incoming().status in ['approved', 'rejected'] &&
+                         incoming().userId == existing().userId &&
+                         incoming().customerId == existing().customerId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(paymentId);
+      }
+    }
+  }
+}

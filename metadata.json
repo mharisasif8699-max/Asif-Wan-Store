@@ -1,0 +1,6 @@
+{
+  "name": "آصف وان سٹور",
+  "description": "آصف وان سٹور مین بازار پھلروان کے لیے ادھار کھاتہ، خرید و فروخت ریٹ لسٹ اور ادائیگی کی تصدیق کی اینڈرائیڈ ایپ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

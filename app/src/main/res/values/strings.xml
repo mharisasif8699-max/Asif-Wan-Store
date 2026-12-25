@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">آصف وان سٹور</string>
+    <string name="shop_subtitle">مین بازار پھلروان — محمد حارث آصف | فون: 03077010060</string>
+    <string name="shop_owner_phone">03077010060</string>
+    <string name="badge_login_required">داخلہ درکار</string>
+    <string name="badge_admin_panel">ایڈمن پینل</string>
+    <string name="badge_customer_panel">گاہک کھاتہ</string>
+    <string name="google_sign_in_title">کلاؤڈ کھاتہ سے جڑیں</string>
+    <string name="google_sign_in_subtitle">اپنے دکان کے تمام کھاتے، ریٹ لسٹ اور ادائیگیوں کا ریکارڈ محفوظ رکھنے کے لیے گوگل اکاؤنٹ سے سائن ان کریں۔</string>
+    <string name="google_sign_in_button">Google کے ساتھ سائن ان کریں</string>
+    <string name="google_sign_out">گوگل سائن آؤٹ</string>
+    <string name="portal_title">داخلہ منتخب کریں</string>
+    <string name="admin_login_title">ایڈمن داخلہ</string>
+    <string name="admin_login_desc">کھاتہ، ریٹ لسٹ اور ادائیگی کے اسکرین شاٹ چیک کرنے کے لیے</string>
+    <string name="admin_password_hint">ایڈمن پاسورڈ درج کریں</string>
+    <string name="admin_login_btn">ایڈمن لاگ ان</string>
+    <string name="customer_login_title">گاہک داخلہ</string>
+    <string name="customer_login_desc">اپنا کھاتہ اور بل دیکھنے کے لیے اپنا خفیہ کوڈ درج کریں</string>
+    <string name="customer_code_hint">اپنا خفیہ کوڈ درج کریں</string>
+    <string name="customer_login_btn">کھاتہ دیکھیں</string>
+    <string name="logout_portal">لاگ آؤٹ</string>
+    <string name="tab_khata">ادھار کھاتہ</string>
+    <string name="tab_rates">ریٹ لسٹ</string>
+    <string name="tab_payments">ادائیگیاں</string>
+    <string name="cd_call_shop">دکان پر کال کریں</string>
+    <string name="cd_copy_code">کوڈ کاپی کریں</string>
+    <string name="cd_back">واپس جائیں</string>
+    <string name="cd_screenshot">ادائیگی کا اسکرین شاٹ</string>
+</resources>
